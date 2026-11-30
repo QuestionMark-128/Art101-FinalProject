@@ -36,7 +36,42 @@
             <!-- Lowkey im so sorry if this img system is evil </3 you can rearrange imgs whereever you need if its easier to code! I tried to put some of the other imgs where I think they would go, but I could be wrong so you can kill me on sight if you need to -Rio -->
 
           </div>
-        <button id="fishingButton">Fish</button>
+        <button id="fishingButton">Start Game</button>
+
+        <div id="fishingGame">
+
+            <div id="idleScreen">
+                <button id="startFishing">Start Fishing</button>
+            </div>
+
+            <div id="fishingScreen">
+                <div id="fishingBar">
+                    <div id="targetArea"></div>
+                    <div id="indicator"></div>
+                </div>
+                
+                <div id="progressContainer">
+                    <div id="progressFill"></div>
+                </div>
+
+                <p id="progressText">Catch Progress: 0%</p>
+
+                <p id="instructions">
+                    keep indicator in highlighted area
+                </p>
+
+                <button id="reelButton">
+                    hold to reel
+                </button>
+            </div>
+
+            <div id="catchScreen">
+                <h2>Fish Caught</h2>
+                <img id="caughtFish" src="">
+                <p id="catchMessage">You caught a fish</p>
+            </div>
+
+        </div>
 
         <div id="shopPanel">
             
