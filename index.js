@@ -134,14 +134,8 @@ $(document).ready(function () {
 
         if (indicatorPosition >= targetPosition && indicatorPosition<= targetPosition + targetWidth) {
             progress += 0.4;
-            $("#fishingInstructions").text(
-                "good"
-            );
         } else {
             progress -= 0.15;
-            $("#fishingInstructions").text(
-                "bad"
-            );
         }
 
         progress = Math.max(0, Math.min(100, progress));
