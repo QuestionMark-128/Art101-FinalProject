@@ -4,6 +4,7 @@ $(document).ready(function () {
         $("#shop").show();
         $("#fishingButton").hide();
         $("#fishingGame").show();
+        startTimer();
     });
     
     $("#shop").click(function () {
@@ -100,6 +101,43 @@ $(document).ready(function () {
     let progress = 0;
     let gameLoop;
     let currentFish = null;
+    const FISH_TIME = 30;
+    let fishStartTime = 0;
+
+    function startTimer() {
+        gameOver = false;
+        fishCaught = 0;
+        timeLeft = GAME_LENGTH;
+        $("#timer").text("Time: " + timeLeft).show();
+
+        clearInterval(timerLoop);
+        timerLoop = setInterval(function () {
+            timeLeft--;
+            $("#timer").text("Time: " + timeLeft);
+            if (timeLeft <= 0) {
+                endGame();
+            }
+        }, 1000);
+    }
+
+    function endGame() {
+        gameOver = true;
+        fishing = false;
+        holdingReel = false;
+        clearInterval(timerLoop);
+        clearInterval(gameLoop);
+
+        $("#fishingScreen, #catchScreen, #idleScreen, #shop, #shopPanel").hide();
+        $("#finalScore").text("You caught " + fishCaught + " fish!");
+        $("#gameOver").css("display", "flex");
+    }
+
+    $("#playAgain").click(function () {
+        $("#gameOver").hide();
+        $("#idleScreen").css("display", "flex");
+        $("#shop").show();
+        startTimer();
+    });
 
     $("#startFishing").click(function () {
         $("#idleScreen").hide();
@@ -118,6 +156,9 @@ $(document).ready(function () {
         const maxLeft = 100 - currentFish.width;
         targetPosition = Math.random() * maxLeft;
         targetDestination = targetPosition;
+
+        fishStartTime = Date.now();
+        $("#timer").text("Time: " + FISH_TIME).show();
 
         $("#targetArea").css({
             width: currentFish.width + "%",
@@ -166,8 +207,9 @@ $(document).ready(function () {
 
     function updateFishing() {
         if (!fishing) return;
-        const fish = currentFish
+        const fish = currentFish;
         moveTarget();
+
         if (holdingReel) {
             indicatorPosition += fish.rise;
         } else {
@@ -177,31 +219,45 @@ $(document).ready(function () {
         indicatorPosition = Math.max(0, Math.min(99, indicatorPosition));
         $("#indicator").css("left", indicatorPosition + "%");
 
-        if (indicatorPosition >= targetPosition && indicatorPosition<= targetPosition + fish.width) {
+        if (indicatorPosition >= targetPosition && indicatorPosition <= targetPosition + fish.width) {
             progress += fish.gain;
         } else {
             progress -= fish.loss;
         }
 
         progress = Math.max(0, Math.min(100, progress));
-        
+
         $("#progressFill").css("width", progress + "%");
-        $("#progressText").text(
-            "Catch Progress: " + Math.floor(progress) + "%"
-        );
+        $("#progressText").text("Catch Progress: " + Math.floor(progress) + "%");
+
+        // Per-fish countdown
+        const timeLeft = FISH_TIME - (Date.now() - fishStartTime) / 1000;
+        $("#timer").text("Time: " + Math.max(0, Math.ceil(timeLeft)));
 
         if (progress >= 100) {
             catchFish();
+        } else if (timeLeft <= 0) {
+            fishEscaped();
         }
     }
 
     function catchFish() {
+        showResult("Fish Caught", "You caught a " + currentFish.name + "!");
+    }
+
+    function fishEscaped() {
+        showResult("It Got Away!", "The " + currentFish.name + " escaped!");
+    }
+
+    function showResult(title, message) {
         fishing = false;
         holdingReel = false;
         clearInterval(gameLoop);
 
+        $("#timer").hide();
         $("#caughtFish").attr("src", currentFish.img);
-        $("#catchMessage").text("You caught a " + currentFish.name + "!");
+        $("#catchTitle").text(title);
+        $("#catchMessage").text(message);
 
         $("#fishingScreen").hide();
         $("#catchScreen").css("display", "flex");
