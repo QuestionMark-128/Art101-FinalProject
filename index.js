@@ -101,7 +101,7 @@ $(document).ready(function () {
     let progress = 0;
     let gameLoop;
     let currentFish = null;
-    const FISH_TIME = 30;
+    const FISH_TIME = 20;
     let fishStartTime = 0;
 
     function startTimer() {
