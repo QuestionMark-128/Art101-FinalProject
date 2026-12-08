@@ -348,3 +348,13 @@
     cursor: pointer;
     border-radius: 10px;
 }
+.bottom {
+    gap: 40px;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+#hudMessage {
+    color: #ffd966;
+}
